@@ -27,7 +27,7 @@
 // client/src/services/aiService.js
 import axios from 'axios';
 
-const API = "https://railway-booking-app-1.onrender.com/api/ai";
+const API = "http://localhost:5000/api/ai";
 
 export const sendMessageToAI = (message, history = []) => {
   return axios.post(`${API}/chat`, {

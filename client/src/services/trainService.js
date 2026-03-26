@@ -23,7 +23,7 @@
 // src/services/trainService.js
 import axios from "axios";
 
-const API = "https://railway-booking-app-1.onrender.com/api/trains";
+const API = "http://localhost:5000/api/trains";
 
 const getConfig = () => ({
   headers: {

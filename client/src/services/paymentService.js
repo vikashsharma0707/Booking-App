@@ -1,7 +1,7 @@
 // client/src/services/paymentService.js
 import axios from "axios";
 
-const API = "https://railway-booking-app-1.onrender.com/api/payment";
+const API = "http://localhost:5000/api/payment";
 
 const getConfig = () => ({
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
