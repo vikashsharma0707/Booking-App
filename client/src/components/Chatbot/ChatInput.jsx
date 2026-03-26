@@ -27,6 +27,8 @@ const ChatInput = () => {
       <button type="submit" disabled={isLoading || !input.trim()}>
         {isLoading ? "..." : "Send"}
       </button>
+
+      //code
     </form>
   );
 };
