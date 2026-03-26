@@ -230,6 +230,7 @@ export default function TrainList({ trains, refresh }) {
       <table border="1" cellPadding="10" style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
+            {/* data */}
             <th>Train No</th>
             <th>Train Name</th>
             <th>Source</th>
