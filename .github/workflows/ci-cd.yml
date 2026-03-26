@@ -1,10 +1,10 @@
-name: CI/CD Pipeline
+name: Railway Booking CI/CD
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ master, main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ master, main ]
 
 jobs:
   build-and-push:
@@ -20,16 +20,19 @@ jobs:
           username: vikashsharma0707
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push Backend
+      - name: Build Backend Docker Image
         uses: docker/build-push-action@v5
         with:
           context: ./server
           push: true
           tags: vikashsharma0707/railway-backend:latest
 
-      - name: Build and push Frontend
+      - name: Build Frontend Docker Image
         uses: docker/build-push-action@v5
         with:
           context: ./client
           push: true
           tags: vikashsharma0707/railway-frontend:latest
+
+      - name: Build Status
+        run: echo "✅ Build & Push Completed Successfully!"
