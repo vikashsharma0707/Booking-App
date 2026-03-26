@@ -21,10 +21,8 @@ app.use(express.json());
 // app.use(cors());
 // ✅ CORS Setup (Vite default port 5173 OR 5174 allowed)
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  origin: "*"
 }));
-
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/trains", require("./routes/trainRoutes"));
