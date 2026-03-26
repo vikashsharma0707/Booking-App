@@ -28,7 +28,8 @@ const ChatInput = () => {
         {isLoading ? "..." : "Send"}
       </button>
 
-      //code
+    {/* code */}
+    {/* code */}
     </form>
   );
 };
