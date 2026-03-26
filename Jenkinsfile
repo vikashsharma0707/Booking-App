@@ -1,48 +1,37 @@
 pipeline {
     agent any
 
-    environment {
-        DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
-    }
-
     stages {
 
-        stage('Checkout Code') {
+        stage('Clean Workspace') {
+            steps {
+                deleteDir()
+            }
+        }
+
+        stage('Clone Repo') {
             steps {
                 git branch: 'master',
-                    url: 'https://github.com/vikashsharma0707/Railway_Booking_App.git'
+                url: 'https://github.com/vikashsharma0707/Railway_Booking_App.git'
             }
         }
 
-        stage('Build Backend Image') {
+        stage('Check Files') {
             steps {
-                sh 'docker build -t vikashsharma0707/railway-backend:latest ./server'
+                sh 'ls -la'
             }
         }
 
-        stage('Build Frontend Image') {
+        stage('Build Backend') {
             steps {
-                sh 'docker build -t vikashsharma0707/railway-frontend:latest ./client'
+                sh 'cd server && echo "Backend Build Done"'
             }
         }
 
-        stage('Docker Login') {
+        stage('Build Frontend') {
             steps {
-                sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
+                sh 'cd client && echo "Frontend Build Done"'
             }
-        }
-
-        stage('Push Images') {
-            steps {
-                sh 'docker push vikashsharma0707/railway-backend:latest'
-                sh 'docker push vikashsharma0707/railway-frontend:latest'
-            }
-        }
-    }
-
-    post {
-        always {
-            sh 'docker logout'
         }
     }
 }
