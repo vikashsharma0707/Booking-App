@@ -6,42 +6,43 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout Code') {
             steps {
-                git branch: 'master', 
+                git branch: 'master',
                     url: 'https://github.com/vikashsharma0707/Railway_Booking_App.git'
             }
         }
 
-        stage('Build Backend Docker Image') {
+        stage('Build Backend Image') {
             steps {
-                bat 'docker build -t vikashsharma0707/railway-backend:latest ./server'
+                sh 'docker build -t vikashsharma0707/railway-backend:latest ./server'
             }
         }
 
-        stage('Build Frontend Docker Image') {
+        stage('Build Frontend Image') {
             steps {
-                bat 'docker build -t vikashsharma0707/railway-frontend:latest ./client'
+                sh 'docker build -t vikashsharma0707/railway-frontend:latest ./client'
             }
         }
 
-        stage('Login to Docker Hub') {
+        stage('Docker Login') {
             steps {
-                bat 'echo %DOCKERHUB_CREDENTIALS_PSW% | docker login -u %DOCKERHUB_CREDENTIALS_USR% --password-stdin'
+                sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
             }
         }
 
-        stage('Push Images to Docker Hub') {
+        stage('Push Images') {
             steps {
-                bat 'docker push vikashsharma0707/railway-backend:latest'
-                bat 'docker push vikashsharma0707/railway-frontend:latest'
+                sh 'docker push vikashsharma0707/railway-backend:latest'
+                sh 'docker push vikashsharma0707/railway-frontend:latest'
             }
         }
     }
 
     post {
         always {
-            bat 'docker logout'
+            sh 'docker logout'
         }
     }
 }
