@@ -33,4 +33,4 @@ jobs:
           tags: vikashsharma0707/railway-frontend:latest
 
       - name: Done
-        run: echo "Build & Push Completed 🚀"
+        run: echo "Build & Push Success ✅"
