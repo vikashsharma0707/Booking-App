@@ -8,7 +8,8 @@ pipeline {
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/vikashsharma0707/railway-booking-ai.git'
+                git branch: 'main', 
+                    url: 'https://github.com/vikashsharma0707/Railway_Booking_App.git'
             }
         }
 
@@ -24,12 +25,23 @@ pipeline {
             }
         }
 
-        stage('Push to Docker Hub') {
+        stage('Login to Docker Hub') {
             steps {
                 sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
+            }
+        }
+
+        stage('Push Images to Docker Hub') {
+            steps {
                 sh 'docker push vikashsharma0707/railway-backend:latest'
                 sh 'docker push vikashsharma0707/railway-frontend:latest'
             }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker logout'
         }
     }
 }
