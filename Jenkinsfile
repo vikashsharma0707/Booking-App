@@ -1,30 +1,47 @@
 pipeline {
     agent any
 
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
+    }
+
     stages {
-
-        stage('Fix Git Safe Dir') {
+        stage('Checkout Code') {
             steps {
-                sh 'git config --global --add safe.directory "*"'
+                git branch: 'main',
+                    url: 'https://github.com/vikashsharma0707/Booking-App.git'
             }
         }
 
-        stage('Clean Workspace') {
+        stage('Build Backend Docker Image') {
             steps {
-                deleteDir()
+                bat 'docker build -t vikashsharma0707/railway-backend:latest ./server'
             }
         }
 
-        stage('Clone Repo') {
+        stage('Build Frontend Docker Image') {
             steps {
-                sh 'git clone https://github.com/vikashsharma0707/Railway_Booking_App.git'
+                bat 'docker build -t vikashsharma0707/railway-frontend:latest ./client'
             }
         }
 
-        stage('Check Files') {
+        stage('Login to Docker Hub') {
             steps {
-                sh 'ls -la'
+                bat 'echo %DOCKERHUB_CREDENTIALS_PSW% | docker login -u %DOCKERHUB_CREDENTIALS_USR% --password-stdin'
             }
+        }
+
+        stage('Push Images to Docker Hub') {
+            steps {
+                bat 'docker push vikashsharma0707/railway-backend:latest'
+                bat 'docker push vikashsharma0707/railway-frontend:latest'
+            }
+        }
+    }
+
+    post {
+        always {
+            bat 'docker logout'
         }
     }
 }
