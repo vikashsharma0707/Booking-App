@@ -1,0 +1,15 @@
+// client/src/services/paymentService.js
+import axios from "axios";
+
+const API = "http://localhost:5000/api/payment";
+
+const getConfig = () => ({
+  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+});
+
+export const createOrder = (data) => 
+  axios.post(`${API}/create-order`, data, getConfig());
+
+export const verifyPayment = (data) => 
+  axios.post(`${API}/verify`, data, getConfig());
+

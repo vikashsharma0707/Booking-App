@@ -1,0 +1,111 @@
+/* PAGE WRAPPER */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #eef2f3, #dfe9f3);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* LOGIN CARD */
+.container form {
+  width: 380px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* TITLE */
+.container h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+  font-size: 24px;
+}
+
+/* INPUT FIELDS */
+.container input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+  background: #f9fbfc;
+}
+
+.container input:focus {
+  border-color: #e67e22;
+  box-shadow: 0 0 6px rgba(230,126,34,0.3);
+  background: #fff;
+}
+
+/* BUTTON */
+.container button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.container button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(230,126,34,0.4);
+}
+
+.container button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* SIGNUP LINK */
+.container p {
+  color: #555;
+}
+
+.container a {
+  color: #e67e22;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.container a:hover {
+  text-decoration: underline;
+}
+
+/* LOADING TEXT */
+.container p.loading {
+  color: #3498db;
+  font-size: 13px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  .container form {
+    width: 90%;
+  }
+}

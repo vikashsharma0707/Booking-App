@@ -1,0 +1,105 @@
+/* FORM WRAPPER */
+.add-train-form {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* TITLE */
+.add-train-form h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  font-size: 22px;
+}
+
+/* FORM LAYOUT */
+.add-train-form form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* INPUT FIELDS */
+.add-train-form input,
+.add-train-form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+  background: #f9fbfc;
+}
+
+/* FOCUS EFFECT */
+.add-train-form input:focus,
+.add-train-form select:focus {
+  border-color: #e67e22;
+  box-shadow: 0 0 6px rgba(230,126,34,0.3);
+  background: #fff;
+}
+
+/* LABEL */
+.add-train-form label {
+  font-size: 13px;
+  color: #555;
+  grid-column: span 2;
+  margin-top: 5px;
+}
+
+/* MULTI SELECT */
+.add-train-form select[multiple] {
+  height: 120px;
+}
+
+/* BUTTON */
+.add-train-form button {
+  grid-column: span 2;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.add-train-form button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(230,126,34,0.4);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .add-train-form form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-train-form button {
+    grid-column: span 1;
+  }
+}
